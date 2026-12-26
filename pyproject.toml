@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maltego-research"
+version = "0.1.0"
+description = "Review Maltego evidence snapshots with the Cognitive Research Codex plugin"
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.20,<2"]
+sdk = ["maltego-transforms>=1.4.2,<2"]
+
+[project.scripts]
+maltego-research = "maltego_research.cli:main"
+maltego-research-local = "maltego_research.local:main"
+
+[tool.setuptools]
+packages = ["maltego_research"]

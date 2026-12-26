@@ -1,0 +1,9 @@
+{
+  "entities": [
+    {"id": "off", "value": "Caching off and batching off, 8 s", "origin": "synthetic A"},
+    {"id": "on", "value": "Caching on and batching on, 4 s", "origin": "synthetic B"}
+  ],
+  "links": [
+    {"id": "pair", "source": "off", "target": "on", "label": "same benchmark"}
+  ]
+}

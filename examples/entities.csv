@@ -1,0 +1,4 @@
+EntityID,EntityType,text,origin,observed_at,unused_field
+a,maltego.Phrase,Control 80%,synthetic trial A,2026-01-01,omitted by importer
+b,maltego.Phrase,Variant 86%,synthetic trial B,2026-01-02,omitted by importer
+c,maltego.Phrase,Reused evaluation set,synthetic log,2026-01-02,omitted by importer

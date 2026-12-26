@@ -1,0 +1,23 @@
+﻿source,target,relation
+CACHE8,"[MR:CACHE8:E1] maltego.Phrase | Caching off and batching off, 8 s",input entity
+CACHE8,"[MR:CACHE8:E2] maltego.Phrase | Caching on and batching on, 4 s",input entity
+"[MR:CACHE8:E1] maltego.Phrase | Caching off and batching off, 8 s","[MR:CACHE8:E2] maltego.Phrase | Caching on and batching on, 4 s",L1 | same benchmark
+"[MR:CACHE8:E1] maltego.Phrase | Caching off and batching off, 8 s",[MR:CACHE8:L1] same benchmark,link source
+[MR:CACHE8:L1] same benchmark,"[MR:CACHE8:E2] maltego.Phrase | Caching on and batching on, 4 s",link target
+CACHE8,"[MR:CACHE8:R1] Finding (E1, E2) | The combined run took half as long.",reviewed finding
+"[MR:CACHE8:E1] maltego.Phrase | Caching off and batching off, 8 s","[MR:CACHE8:R1] Finding (E1, E2) | The combined run took half as long.",cited by
+"[MR:CACHE8:E2] maltego.Phrase | Caching on and batching on, 4 s","[MR:CACHE8:R1] Finding (E1, E2) | The combined run took half as long.",cited by
+CACHE8,"[MR:CACHE8:R2] Hypothesis (E1, E2) | Caching alone could explain the change.",reviewed hypothesis
+"[MR:CACHE8:E1] maltego.Phrase | Caching off and batching off, 8 s","[MR:CACHE8:R2] Hypothesis (E1, E2) | Caching alone could explain the change.",cited by
+"[MR:CACHE8:E2] maltego.Phrase | Caching on and batching on, 4 s","[MR:CACHE8:R2] Hypothesis (E1, E2) | Caching alone could explain the change.",cited by
+CACHE8,"[MR:CACHE8:R3] Hypothesis (E1, E2) | Batching alone could explain the change.",reviewed hypothesis
+"[MR:CACHE8:E1] maltego.Phrase | Caching off and batching off, 8 s","[MR:CACHE8:R3] Hypothesis (E1, E2) | Batching alone could explain the change.",cited by
+"[MR:CACHE8:E2] maltego.Phrase | Caching on and batching on, 4 s","[MR:CACHE8:R3] Hypothesis (E1, E2) | Batching alone could explain the change.",cited by
+CACHE8,"[MR:CACHE8:R4] Hypothesis (E1, E2) | Both features may be necessary.",reviewed hypothesis
+"[MR:CACHE8:E1] maltego.Phrase | Caching off and batching off, 8 s","[MR:CACHE8:R4] Hypothesis (E1, E2) | Both features may be necessary.",cited by
+"[MR:CACHE8:E2] maltego.Phrase | Caching on and batching on, 4 s","[MR:CACHE8:R4] Hypothesis (E1, E2) | Both features may be necessary.",cited by
+CACHE8,[MR:CACHE8:R5] Test (L1) | Repeat all four combinations in randomized order under matched conditions.,reviewed test
+[MR:CACHE8:L1] same benchmark,[MR:CACHE8:R5] Test (L1) | Repeat all four combinations in randomized order under matched conditions.,cited by
+CACHE8,"[MR:CACHE8:R6] Conclusion (E1, E2) | The observations leave individual contributions unresolved.",reviewed conclusion
+"[MR:CACHE8:E1] maltego.Phrase | Caching off and batching off, 8 s","[MR:CACHE8:R6] Conclusion (E1, E2) | The observations leave individual contributions unresolved.",cited by
+"[MR:CACHE8:E2] maltego.Phrase | Caching on and batching on, 4 s","[MR:CACHE8:R6] Conclusion (E1, E2) | The observations leave individual contributions unresolved.",cited by

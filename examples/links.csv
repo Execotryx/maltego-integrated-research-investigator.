@@ -1,0 +1,4 @@
+Maltego Link,Source Entity,Target Entity,Label
+LinkID,SourceEntityID,TargetEntityID,maltego.link.label
+a1,a,c,measured on
+b1,b,c,measured on

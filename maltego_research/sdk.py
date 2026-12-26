@@ -29,8 +29,9 @@ def reviewed_rows(db, case, question, raw):
 
 def register(path, case, question):
     """Bind this server instance to one operator-selected case. No model is called."""
-    from maltego.entities import Phrase
-    from maltego.server import MaltegoGraph, register_transform
+    from maltego.server import MaltegoGraph, MaltegoEntity, register_transform
+
+    Phrase = MaltegoEntity["maltego.Phrase"]
 
     path = Path(path).resolve()
     case_key(case)
@@ -54,6 +55,8 @@ def register(path, case, question):
                     nodes[value] = out.add_entity(Phrase(value))
             out.add_link(nodes[left], nodes[right], label=label)
         return out
+
+    return capture_selection, show_approved_review
 
 
 def serve(path, case, question, port, cert=None, key=None):

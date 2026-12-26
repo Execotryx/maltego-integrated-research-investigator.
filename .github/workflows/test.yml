@@ -15,9 +15,6 @@ jobs:
           - os: ubuntu-latest
             python: '3.11'
             package: '.'
-          - os: windows-latest
-            python: '3.12'
-            package: '.'
           - os: macos-latest
             python: '3.13'
             package: '.'
@@ -30,12 +27,36 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install "${{ matrix.package }}"
       - run: python -m unittest discover -v
       - run: maltego-research --version
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    permissions: {}
+    steps:
+      # Windows strips the last period from the default workspace directory.
+      # Use the runner's temp directory and check out only the public event SHA.
+      - name: Check out and test in a Windows-safe directory
+        working-directory: ${{ runner.temp }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          git init -q adapter
+          Set-Location adapter
+          git fetch --no-tags --depth=1 "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY.git" "$env:GITHUB_SHA"
+          git checkout --detach "$env:GITHUB_SHA"
+          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Unexpected revision' }
+          $python = Get-ChildItem "$env:RUNNER_TOOL_CACHE\Python\3.12.*\x64\python.exe" | Select-Object -First 1
+          if (-not $python) { throw 'No cached Python 3.12' }
+          & $python.FullName -m pip install .
+          & $python.FullName -m unittest discover -v
+          & $python.FullName -m maltego_research --version

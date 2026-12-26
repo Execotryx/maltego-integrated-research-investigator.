@@ -149,9 +149,9 @@ class SDK(unittest.TestCase):
                 return func
             return register
 
-        modules = {k: types.ModuleType(k) for k in ("maltego", "maltego.entities", "maltego.server")}
+        modules = {k: types.ModuleType(k) for k in ("maltego", "maltego.server")}
         modules["maltego.server"].MaltegoGraph = Graph
-        modules["maltego.entities"].Phrase = Phrase
+        modules["maltego.server"].MaltegoEntity = {"maltego.Phrase": Phrase}
         modules["maltego.server"].register_transform = register_transform
         with tempfile.TemporaryDirectory() as tmp, patch.dict(sys.modules, modules):
             path = Path(tmp) / "sdk.db"
@@ -171,8 +171,10 @@ class SDK(unittest.TestCase):
 
     @unittest.skipUnless(find_spec("maltego"), "optional maltego-transforms dependency")
     def test_real_sdk_types(self):
-        from maltego.entities import Phrase
-        from maltego.server import MaltegoGraph
+        import asyncio
+        from maltego.server import MaltegoEntity, MaltegoGraph
+
+        Phrase = MaltegoEntity["maltego.Phrase"]
 
         graph = MaltegoGraph()
         left = graph.add_entity(Phrase("first"))
@@ -182,4 +184,13 @@ class SDK(unittest.TestCase):
         self.assertEqual(data["links"][0]["sourceId"], left.maltego_entity_id)
         self.assertEqual(data["links"][0]["label"], "precedes")
         with tempfile.TemporaryDirectory() as tmp:
-            sdk.register(Path(tmp) / "test.sqlite3", "TEST", "Question?")
+            path = Path(tmp) / "test.sqlite3"
+            capture, review = sdk.register(path, "TEST", "Question?")
+            self.assertEqual(asyncio.run(capture(graph)).value, "TEST")
+            with database(path) as db:
+                proposal = demo.sample(db.snapshot("TEST"))
+                token = db.stage("TEST", proposal, "fixture")
+                db.decide("TEST", token, True, "test")
+            returned = asyncio.run(review(graph))
+            self.assertEqual(len(returned.entities), 10)
+            self.assertEqual(len(returned.links), 22)

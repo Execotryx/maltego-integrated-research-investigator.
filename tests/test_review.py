@@ -182,6 +182,15 @@ class Workflow(unittest.TestCase):
             with self.assertRaises(Invalid):
                 self.db.approved("A")
 
+    def test_disabled_method_stops_before_inference(self):
+        with patch.object(codex, "executable", return_value="codex"), patch.object(
+            codex, "discover", return_value={"methods_available": ["strong-inference"]}
+        ), patch("subprocess.run") as launch:
+            with self.assertRaises(Invalid):
+                codex.run_case(self.db, "A", method="unavailable")
+            launch.assert_not_called()
+        self.assertEqual(self.db.inspect("A")["proposals"], [])
+
     def test_codex_failures_do_not_stage(self):
         for result in (subprocess.TimeoutExpired("codex", 1), subprocess.CompletedProcess([], 1),
                        subprocess.CompletedProcess([], 0)):
